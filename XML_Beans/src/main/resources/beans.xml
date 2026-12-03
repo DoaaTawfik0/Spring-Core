@@ -3,22 +3,24 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <bean id="studentUtility" name="student_utility" scope="prototype"
+    <bean id="studentUtility1" name="student_utility_1" scope="prototype" primary="true"
+          class="com.doaatawfik.utility.StudentUtility"/>
+
+    <bean id="studentUtility2" name="student_utility_2" scope="prototype"
           class="com.doaatawfik.utility.StudentUtility"/>
 
 
     <bean id="studentRepository" name="student_repo"
-          class="com.doaatawfik.repo.StudentRepository">
-        <constructor-arg ref="student_utility"/>
+          class="com.doaatawfik.repo.StudentRepository" autowire="constructor">
     </bean>
 
-    <bean id="studentService" name="student_service"
-          class="com.doaatawfik.service.StudentService">
-        <constructor-arg name="repository" ref="student_repo"/>
-    </bean>
+    <!--    <bean id="studentService" name="student_service"-->
+    <!--          class="com.doaatawfik.service.StudentService">-->
+    <!--        <constructor-arg name="repository" ref="student_repo"/>-->
+    <!--    </bean>-->
 
-    <bean id="studentController" name="student_controller"
-          class="com.doaatawfik.controller.StudentController">
-        <constructor-arg name="service" ref="student_service"/>
-    </bean>
+    <!--    <bean id="studentController" name="student_controller"-->
+    <!--          class="com.doaatawfik.controller.StudentController">-->
+    <!--        <constructor-arg name="service" ref="student_service"/>-->
+    <!--    </bean>-->
 </beans>
