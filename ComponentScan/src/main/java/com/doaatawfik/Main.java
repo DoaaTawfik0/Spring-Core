@@ -1,6 +1,7 @@
 package com.doaatawfik;
 
 import com.doaatawfik.config.AppConfig;
+import com.doaatawfik.utility.TestUtility;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
@@ -11,7 +12,9 @@ public class Main {
 
         ApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
         Object studentController = ctx.getBean("studentController");
+        Object TestUtility = ctx.getBean(TestUtility.class);
 
         System.out.println(studentController);
+        System.out.println(TestUtility);
     }
 }
