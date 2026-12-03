@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 @ComponentScan(basePackages = "com.doaatawfik")
 public class AppConfig {
 
-    @Bean(initMethod = "custom_init")
+    @Bean(initMethod = "custom_init", destroyMethod = "custom_destroy")
     public StudentService studentService(StudentRepository studentRepository) {
         return new StudentService(studentRepository);
     }
