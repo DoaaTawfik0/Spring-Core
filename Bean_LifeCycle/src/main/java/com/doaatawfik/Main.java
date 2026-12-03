@@ -10,8 +10,8 @@ public class Main {
     static void main() {
         ApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
 
-        StudentService service = ctx.getBean(StudentService.class);
-        System.out.println(service.getUtility());
+//        StudentService service = ctx.getBean(StudentService.class);
+//        System.out.println(service.getUtility());
 
     }
 }
