@@ -5,12 +5,13 @@ import com.doaatawfik.repo.StudentRepository;
 import com.doaatawfik.utility.StudentUtility;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
+import org.springframework.beans.factory.BeanNameAware;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 
 //@Service
-public class StudentService implements InitializingBean, DisposableBean {
+public class StudentService implements BeanNameAware, InitializingBean, DisposableBean {
 
 
     @Autowired
@@ -28,6 +29,11 @@ public class StudentService implements InitializingBean, DisposableBean {
 
     public StudentUtility getUtility() {
         return utility;
+    }
+
+    @Override
+    public void setBeanName(String name) {
+        System.out.println("StudentService bean name: " + name);
     }
 
     @PostConstruct
