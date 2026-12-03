@@ -3,9 +3,14 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <bean id="studentRepository" name="student_repo"
-          class="com.doaatawfik.repo.StudentRepository"/>
+    <bean id="studentUtility" name="student_utility" scope="prototype"
+          class="com.doaatawfik.utility.StudentUtility"/>
 
+
+    <bean id="studentRepository" name="student_repo"
+          class="com.doaatawfik.repo.StudentRepository">
+        <constructor-arg ref="student_utility"/>
+    </bean>
 
     <bean id="studentService" name="student_service"
           class="com.doaatawfik.service.StudentService">
