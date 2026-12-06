@@ -12,8 +12,9 @@ public class LoggingAspect {
 
     @Before("execution(* com.doaatawfik.service.*.*(..))")
     public void logBefore(@NonNull JoinPoint jp) {
-        System.out.println("Before method: " + jp.getSignature().getName());
+        System.out.println("Logging.. Before method: " + jp.getSignature().getName());
     }
+
 
     @After("execution(* com.doaatawfik.service.*.*(..))")
     public void logAfter(JoinPoint jp) {
