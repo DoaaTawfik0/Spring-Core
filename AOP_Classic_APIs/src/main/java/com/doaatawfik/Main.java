@@ -1,29 +1,20 @@
 package com.doaatawfik;
 
-import com.doaatawfik.advice.AfterReturnAdvice;
-import com.doaatawfik.advice.AroundAdvice;
-import com.doaatawfik.advice.BeforeAdvice;
-import com.doaatawfik.advice.ThrowAdvice;
+import com.doaatawfik.config.AppConfig;
 import com.doaatawfik.service.InventoryService;
-import com.doaatawfik.service.service.impl.InventoryServiceImpl;
-import org.springframework.aop.framework.ProxyFactory;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class Main {
     static void main() {
 
+        ApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
 
-        InventoryService target = new InventoryServiceImpl();
+        InventoryService service = ctx.getBean("inventoryService", InventoryService.class);
 
-        ProxyFactory factory = new ProxyFactory(target);
-
-//        factory.addAdvice(new BeforeAdvice());
-//        factory.addAdvice(new AfterReturnAdvice());
-//        factory.addAdvice(new AroundAdvice());
-        factory.addAdvice(new ThrowAdvice());
-
-        InventoryService proxy = (InventoryService) factory.getProxy();
-        proxy.checkStock("123");
-        proxy.reserveStock("123", 10);
+//        System.out.println(service);
+        service.checkStock("123");
+        service.reserveStock("123", 149);
 
     }
 }
