@@ -47,9 +47,9 @@ public class AppConfig {
         factory.setTarget(inventoryServiceTarget());
         factory.setInterceptorNames(
                 "loggingBeforeAdvice"
-                , "loggingAfterReturningAdvice"
-                , "loggingThrowAdvice"
-                , "loggingAroundAdvice"
+//                , "loggingAfterReturningAdvice"
+//                , "loggingThrowAdvice"
+//                , "loggingAroundAdvice"
         );
         return factory;
 

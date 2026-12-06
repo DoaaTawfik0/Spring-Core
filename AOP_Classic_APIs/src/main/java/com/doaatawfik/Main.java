@@ -12,9 +12,9 @@ public class Main {
 
         InventoryService service = ctx.getBean("inventoryService", InventoryService.class);
 
-//        System.out.println(service);
+        System.out.println(service);
         service.checkStock("123");
-        service.reserveStock("123", 149);
+        service.reserveStock("123", 19);
 
     }
 }
