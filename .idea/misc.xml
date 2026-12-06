@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/XML_Beans/pom.xml" />
+        <option value="$PROJECT_DIR$/ComponentScan/pom.xml" />
+        <option value="$PROJECT_DIR$/Bean_LifeCycle/pom.xml" />
+        <option value="$PROJECT_DIR$/AOP_Annotations/pom.xml" />
+        <option value="$PROJECT_DIR$/AOP_Classic_APIs/pom.xml" />
+        <option value="$PROJECT_DIR$/AOP_Order_Caching/pom.xml" />
+        <option value="$PROJECT_DIR$/AOP_JDK_Dynamic_Proxy/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>
