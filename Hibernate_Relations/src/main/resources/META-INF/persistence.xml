@@ -16,6 +16,8 @@
 
         <!-- Register your entity classes -->
         <class>com.doaatawfik.entity.Student</class>
+        <class>com.doaatawfik.entity.Address</class>
+
 
         <properties>
 
@@ -31,7 +33,7 @@
 
             <!-- Hibernate configuration -->
             <property name="hibernate.hbm2ddl.auto"
-                      value="update"/>
+                      value="create-drop"/>
 
             <property name="hibernate.show_sql"
                       value="true"/>
