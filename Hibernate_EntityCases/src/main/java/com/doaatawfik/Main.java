@@ -17,7 +17,7 @@ public class Main {
         try {
             em.getTransaction().begin();
 
-            case8();
+            case9();
 
             em.getTransaction().commit();
         } catch (Exception ex) {
@@ -94,6 +94,18 @@ public class Main {
         student.setAge(22);
 
         em.persist(student);
+    }
+
+    // CASE 9: Merge a detached entity after clearing the context, if merge old (exception)
+    public static void case9() {
+        Student student = em.find(Student.class, 1L);
+        em.clear();
+
+        student.setName("Ahmed Updated");
+
+        em.merge(student);
+
+//        em.persist(managedStudent);
     }
 
 }
