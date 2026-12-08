@@ -17,7 +17,7 @@ public class Main {
         try {
             em.getTransaction().begin();
 
-            case7();
+            case8();
 
             em.getTransaction().commit();
         } catch (Exception ex) {
@@ -86,5 +86,14 @@ public class Main {
         em.persist(student);
     }
 
+    // CASE 8: Persist an entity with an existing ID (transient -> exception)
+    public static void case8() {
+        Student student = new Student();
+        student.setId(1L);
+        student.setName("Ahmed");
+        student.setAge(22);
+
+        em.persist(student);
+    }
 
 }
