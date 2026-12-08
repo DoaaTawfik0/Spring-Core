@@ -13,4 +13,7 @@ public class Student {
     private Long id;
 
     private String name;
+
+    @OneToOne
+    private Address address;
 }
