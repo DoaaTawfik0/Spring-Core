@@ -1,9 +1,9 @@
+
 package com.doaatawfik.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -12,83 +12,103 @@ import lombok.Setter;
 @Table(name = "addresses")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 public class Address {
+
     @Id
-//    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
-    private long id;
+    // @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String street;
 
     private String city;
 
-//    @OneToOne(mappedBy = "address")
-//    private Student student;
+
+    // =====================================================
+    // RELATIONSHIP 1: ONE-TO-ONE
+    // =====================================================
+
+    // @OneToOne(mappedBy = "address")
+    // private Student student;
 
 
-//    @ManyToOne(cascade = CascadeType.PERSIST)
-//    private Student student;
+    // =====================================================
+    // RELATIONSHIP 2: ONE-TO-MANY (MANY-TO-ONE SIDE)
+    // =====================================================
+
+    // @ManyToOne(cascade = CascadeType.PERSIST)
+    // private Student student;
 
 
-    // this version is not working -> circular dependency
-//    public void setStudent(Student student) {
-//        this.student = student;
-//        student.setAddress(this);
-//    }
-
-    // this version solved circular dependency but not fully
-    // because we can't update address for current if we want to
-//    public void setStudent(Student student) {
-//        this.student = student;
-//        if (student.getAddress() == null) {
-//            student.setAddress(this);
-//        }
-//    }
-
-    // this version gives a full solution for circular dependency and & changing address for current student
-    /*
-    public void setStudent(Student student) {
+    // =====================================================
+    // SETTER IMPLEMENTATIONS
+    // Uncomment the implementation matching your test case.
+    // =====================================================
 
 
-        // Same reference: nothing to change
-        if (this.student == student) {
-            return;
-        }
+    // CASE 1: Basic setter
+    // Problem: Does not synchronize the other side.
+    //
+    // public void setStudent(Student student) {
+    //     this.student = student;
+    //     student.setAddress(this);
+    // }
 
-        // Keep the old student
-        Student oldStudent = this.student;
 
-        // Update the address reference
-        this.student = student;
+    // CASE 2: Prevent circular calls
+    // Problem: Does not handle replacing an existing relationship.
+    //
+    // public void setStudent(Student student) {
+    //     this.student = student;
+    //
+    //     if (student != null && student.getAddress() == null) {
+    //         student.setAddress(this);
+    //     }
+    // }
 
-        // Disconnect the old relationship
-        if (oldStudent != null && oldStudent.getAddress() == this) {
-            oldStudent.setAddress(null);
-        }
 
-        // Establish the new relationship
-        if (student != null && student.getAddress() != this) {
-            student.setAddress(this);
-        }
-    }
-     */
+    // CASE 3: Bidirectional One-to-One
+    // Handles both old and new relationships.
+    //
+    // public void setStudent(Student student) {
+    //
+    //     if (this.student == student) {
+    //         return;
+    //     }
+    //
+    //     Student oldStudent = this.student;
+    //     this.student = student;
+    //
+    //     if (oldStudent != null && oldStudent.getAddress() == this) {
+    //         oldStudent.setAddress(null);
+    //     }
+    //
+    //     if (student != null && student.getAddress() != this) {
+    //         student.setAddress(this);
+    //     }
+    // }
 
-    /*
-    public void setStudent(Student student) {
 
-        if (this.student == student) {
-            return;
-        }
-        Student oldStudent = this.student;
-        this.student = student;
-        if (oldStudent != null) {
-            oldStudent.removeAddress(this);
-        }
-        if (student != null) {
-            student.addAddress(this);
-        }
-    }
+    // CASE 4: Bidirectional One-to-Many
+    // Uses addAddress() and removeAddress() helper methods.
+    //
+    // public void setStudent(Student student) {
+    //
+    //     if (this.student == student) {
+    //         return;
+    //     }
+    //
+    //     Student oldStudent = this.student;
+    //     this.student = student;
+    //
+    //     if (oldStudent != null) {
+    //         oldStudent.removeAddressInternal(this);
+    //     }
+    //
+    //     if (student != null) {
+    //         student.addAddressInternal(this);
+    //     }
+    // }
 
 
     @Override
@@ -96,7 +116,7 @@ public class Address {
         return "Address{" +
                 "id=" + id +
                 ", street='" + street + '\'' +
-                ", city='" + city;
+                ", city='" + city + '\'' +
+                '}';
     }
-     */
 }
