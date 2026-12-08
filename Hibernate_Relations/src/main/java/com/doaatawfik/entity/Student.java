@@ -26,7 +26,8 @@ public class Student {
 //    @OneToOne(cascade = CascadeType.PERSIST)
 //    private Address address;
 
-    @OneToMany(mappedBy = "student")
+    @OneToMany(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "student_id")
     private Set<Address> addresses = new HashSet<>();
 
 
@@ -72,6 +73,8 @@ public class Student {
     }
     */
 
+
+   /*
     public void addAddress(Address address) {
 
         if (address == null) {
@@ -99,6 +102,7 @@ public class Student {
             address.setStudent(null);
         }
     }
+    */
 
 
     @Override

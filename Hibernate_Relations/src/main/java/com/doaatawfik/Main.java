@@ -6,6 +6,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
+import java.util.Set;
+
 public class Main {
     static void main() {
         EntityManagerFactory emf = Persistence.createEntityManagerFactory(
@@ -49,18 +51,23 @@ public class Main {
 
 //            em.persist(student);
 
-            address1.setStudent(student);
-            address2.setStudent(student);
-            address1.setStudent(null);
-            System.out.println("student address 1: " + student.getAddresses());
-            System.out.println("address 1 with student: " + address1.getStudent());
-            System.out.println("address 2 with student: " + address2.getStudent());
-            address1.setStudent(student);
-            System.out.println("student address 1: " + student.getAddresses());
+            // case 3 ---> bidirectional relationship & handle adding, removing
+//            address1.setStudent(student);
+//            address2.setStudent(student);
+//            address1.setStudent(null);
+//            System.out.println("student address 1: " + student.getAddresses());
+//            System.out.println("address 1 with student: " + address1.getStudent());
+//            System.out.println("address 2 with student: " + address2.getStudent());
+//            address1.setStudent(student);
+//            System.out.println("student address 1: " + student.getAddresses());
+
+//            em.persist(address1);
 
 
-            em.persist(address1);
-            em.persist(address2);
+            // case 4 ---> one side is the owner of the relationship
+            student.setAddresses(Set.of(address1));
+            System.out.println("student address 1: " + student.getAddresses());
+            em.persist(student);
 
 
             em.getTransaction().commit();

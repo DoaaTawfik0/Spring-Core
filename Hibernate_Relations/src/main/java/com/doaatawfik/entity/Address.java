@@ -1,6 +1,8 @@
 package com.doaatawfik.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,8 +27,8 @@ public class Address {
 //    private Student student;
 
 
-    @ManyToOne(cascade = CascadeType.PERSIST)
-    private Student student;
+//    @ManyToOne(cascade = CascadeType.PERSIST)
+//    private Student student;
 
 
     // this version is not working -> circular dependency
@@ -72,7 +74,9 @@ public class Address {
     }
      */
 
+    /*
     public void setStudent(Student student) {
+
         if (this.student == student) {
             return;
         }
@@ -94,4 +98,5 @@ public class Address {
                 ", street='" + street + '\'' +
                 ", city='" + city;
     }
+     */
 }
