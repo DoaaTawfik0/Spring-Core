@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "students")
 @Getter
@@ -20,8 +23,12 @@ public class Student {
 
     private String name;
 
-    @OneToOne(cascade = CascadeType.PERSIST)
-    private Address address;
+//    @OneToOne(cascade = CascadeType.PERSIST)
+//    private Address address;
+
+    @OneToMany(mappedBy = "student")
+    private Set<Address> addresses = new HashSet<>();
+
 
     // this version is not working -> circular dependency
 //    public void setAddress(Address address) {
@@ -39,6 +46,7 @@ public class Student {
 //    }
 
     // this version gives a full solution for circular dependency and & changing address for current student
+    /*
     public void setAddress(Address address) {
 
         // Same reference: nothing to change
@@ -62,13 +70,43 @@ public class Student {
             address.setStudent(this);
         }
     }
+    */
+
+    public void addAddress(Address address) {
+
+        if (address == null) {
+            return;
+        }
+
+        if (!this.addresses.contains(address)) {
+            this.addresses.add(address);
+        }
+
+        if (address.getStudent() != this) {
+            address.setStudent(this);
+        }
+    }
+
+    public void removeAddress(Address address) {
+
+        if (address == null) {
+            return;
+        }
+
+        addresses.remove(address);
+
+        if (address.getStudent() == this) {
+            address.setStudent(null);
+        }
+    }
+
 
     @Override
     public String toString() {
         return "Student{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
-                ", " + address +
+                ", " + addresses +
                 '}';
     }
 }

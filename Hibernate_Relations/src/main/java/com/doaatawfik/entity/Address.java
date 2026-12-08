@@ -1,9 +1,6 @@
 package com.doaatawfik.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,8 +21,13 @@ public class Address {
 
     private String city;
 
-    @OneToOne(mappedBy = "address")
+//    @OneToOne(mappedBy = "address")
+//    private Student student;
+
+
+    @ManyToOne(cascade = CascadeType.PERSIST)
     private Student student;
+
 
     // this version is not working -> circular dependency
 //    public void setStudent(Student student) {
@@ -43,7 +45,9 @@ public class Address {
 //    }
 
     // this version gives a full solution for circular dependency and & changing address for current student
+    /*
     public void setStudent(Student student) {
+
 
         // Same reference: nothing to change
         if (this.student == student) {
@@ -66,6 +70,22 @@ public class Address {
             student.setAddress(this);
         }
     }
+     */
+
+    public void setStudent(Student student) {
+        if (this.student == student) {
+            return;
+        }
+        Student oldStudent = this.student;
+        this.student = student;
+        if (oldStudent != null) {
+            oldStudent.removeAddress(this);
+        }
+        if (student != null) {
+            student.addAddress(this);
+        }
+    }
+
 
     @Override
     public String toString() {

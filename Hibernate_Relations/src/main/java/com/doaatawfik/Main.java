@@ -38,17 +38,29 @@ public class Main {
 //            System.out.println(address1.getStudent());
 //            em.persist(student);
 
-            student.setAddress(address1);
-            System.out.println("student address 1: " + student.getAddress());
-            System.out.println("address with student 1: " + address1.getStudent());
+//            student.setAddress(address1);
+//            System.out.println("student address 1: " + student.getAddress());
+//            System.out.println("address with student 1: " + address1.getStudent());
+//
+//            student.setAddress(address2);
+//            System.out.println("student 1 address 2: " + student.getAddress());
+//            System.out.println("address 1 with student : " + address1.getStudent());
+//            System.out.println("address 2 with student : " + address2.getStudent());
 
-            student.setAddress(address2);
-            System.out.println("student 1 address 2: " + student.getAddress());
-            System.out.println("address 1 with student : " + address1.getStudent());
-            System.out.println("address 2 with student : " + address2.getStudent());
+//            em.persist(student);
+
+            address1.setStudent(student);
+            address2.setStudent(student);
+            address1.setStudent(null);
+            System.out.println("student address 1: " + student.getAddresses());
+            System.out.println("address 1 with student: " + address1.getStudent());
+            System.out.println("address 2 with student: " + address2.getStudent());
+            address1.setStudent(student);
+            System.out.println("student address 1: " + student.getAddresses());
 
 
-            em.persist(student);
+            em.persist(address1);
+            em.persist(address2);
 
 
             em.getTransaction().commit();
