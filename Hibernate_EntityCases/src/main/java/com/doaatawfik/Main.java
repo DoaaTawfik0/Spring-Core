@@ -17,7 +17,7 @@ public class Main {
         try {
             em.getTransaction().begin();
 
-            case4();
+            case5();
 
             em.getTransaction().commit();
         } catch (Exception ex) {
@@ -57,5 +57,14 @@ public class Main {
         student.setName("Khaled Ali");
 
         em.persist(student);
+    }
+
+    // CASE 5: Detach, update, then merge (Detached -> Managed copy)
+    public static void case5() {
+        Student student = em.find(Student.class, 1L);
+        em.detach(student);
+        student.setName("Khaled");
+
+        student = em.merge(student);
     }
 }
