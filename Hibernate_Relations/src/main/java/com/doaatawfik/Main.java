@@ -6,8 +6,6 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
-import java.util.Arrays;
-
 public class Main {
     static void main() {
         EntityManagerFactory emf = Persistence.createEntityManagerFactory(
@@ -20,11 +18,36 @@ public class Main {
             Student student = new Student();
             student.setName("John");
 
-            Address address = new Address();
-            address.setStreet("Street 1");
-            address.setCity("City 1");
+            Address address1 = new Address();
+            address1.setId(1L);
+            address1.setStreet("Street 1");
+            address1.setCity("City 1");
 
-            student.setAddress(address);
+            Address address2 = new Address();
+            address2.setId(2L);
+            address2.setStreet("Street 2");
+            address2.setCity("City 2");
+
+            // case 1 ---> add cascade to Student
+//            student.setAddress(address);
+//            em.persist(student);
+
+            // case 2 ---> setAddress() method updates objects data also
+//            student.setAddress(address1);
+//            System.out.println("student address 1: " + student.getAddress());
+//            System.out.println(address1.getStudent());
+//            em.persist(student);
+
+            student.setAddress(address1);
+            System.out.println("student address 1: " + student.getAddress());
+            System.out.println("address with student 1: " + address1.getStudent());
+
+            student.setAddress(address2);
+            System.out.println("student 1 address 2: " + student.getAddress());
+            System.out.println("address 1 with student : " + address1.getStudent());
+            System.out.println("address 2 with student : " + address2.getStudent());
+
+
             em.persist(student);
 
 

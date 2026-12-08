@@ -1,11 +1,17 @@
 package com.doaatawfik.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "students")
-@Data
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Student {
 
     @Id
@@ -16,4 +22,53 @@ public class Student {
 
     @OneToOne(cascade = CascadeType.PERSIST)
     private Address address;
+
+    // this version is not working -> circular dependency
+//    public void setAddress(Address address) {
+//        this.address = address;
+//        address.setStudent(this);
+//    }
+
+    // this version solved circular dependency but not fully
+    // because we can't update address for current if we want to
+//    public void setAddress(Address address) {
+//        this.address = address;
+//        if (address.getStudent() == null) {
+//            address.setStudent(this);
+//        }
+//    }
+
+    // this version gives a full solution for circular dependency and & changing address for current student
+    public void setAddress(Address address) {
+
+        // Same reference: nothing to change
+        if (this.address == address) {
+            return;
+        }
+
+        // Keep the old address
+        Address oldAddress = this.address;
+
+        // Update the student's reference
+        this.address = address;
+
+        // Break the old relationship
+        if (oldAddress != null && oldAddress.getStudent() == this) {
+            oldAddress.setStudent(null);
+        }
+
+        // Establish the new relationship
+        if (address != null && address.getStudent() != this) {
+            address.setStudent(this);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", " + address +
+                '}';
+    }
 }
