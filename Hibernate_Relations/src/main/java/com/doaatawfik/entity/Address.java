@@ -1,9 +1,6 @@
 package com.doaatawfik.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -17,4 +14,7 @@ public class Address {
     private String street;
 
     private String city;
+
+    @OneToOne(mappedBy = "address")
+    private Student student;
 }
