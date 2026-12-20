@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>AnimeHub | Not Found</title>
+    <title>AnimeHub | Error</title>
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/style.css">
 </head>
@@ -23,15 +23,18 @@
 
 <main class="error-container">
 
-    <div class="error-code">404</div>
+    <div class="error-code">
+        ${empty status ? '500' : status}
+    </div>
 
     <span class="eyebrow">OOPS! SOMETHING WENT WRONG</span>
 
-    <h1>Anime Not Found</h1>
+    <h1>${empty errorTitle ? 'Unexpected Error' : errorTitle}</h1>
 
     <p>
-        The anime you're looking for doesn't exist or may have been removed.
-        Let's get you back to the collection.
+        ${empty errorMessage
+            ? 'Something went wrong while processing your request. Please try again.'
+            : errorMessage}
     </p>
 
     <div class="error-actions">
