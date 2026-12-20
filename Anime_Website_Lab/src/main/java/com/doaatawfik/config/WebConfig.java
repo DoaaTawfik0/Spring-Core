@@ -8,6 +8,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.web.HttpRequestHandler;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.handler.BeanNameUrlHandlerMapping;
 import org.springframework.web.servlet.handler.SimpleUrlHandlerMapping;
@@ -24,7 +25,7 @@ import java.util.Map;
 
 @Configuration
 @ComponentScan(basePackages = "com.doaatawfik.controller")
-public class WebConfig implements WebMvcConfigurer {
+public class WebConfig {
 
     // 1. Annotation-based handler mapping
     @Bean
