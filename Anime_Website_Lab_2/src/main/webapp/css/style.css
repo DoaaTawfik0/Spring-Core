@@ -1,0 +1,925 @@
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #0d0d16;
+    --surface: #151522;
+    --surface-light: #1d1d2e;
+    --border: #29293c;
+
+    --primary: #a78bfa;
+    --primary-dark: #8b5cf6;
+    --primary-glow: rgba(167, 139, 250, 0.15);
+
+    --text: #f4f2fa;
+    --text-secondary: #a5a2b5;
+    --danger: #ff7373;
+
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+.container,
+.page-container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+
+/* =========================================
+   2. NAVBAR
+========================================= */
+
+.navbar {
+    min-height: 76px;
+    padding: 0 7%;
+    background: rgba(18, 18, 30, 0.95);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   3. BUTTONS
+========================================= */
+
+.btn {
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: 9px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--primary-dark);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #a78bfa;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--primary-glow);
+}
+
+.btn-secondary {
+    background: var(--surface-light);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* =========================================
+   4. TYPOGRAPHY
+========================================= */
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+}
+
+h1 span {
+    color: var(--primary);
+}
+
+h2 {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   5. HOME PAGE
+========================================= */
+
+.hero {
+    min-height: 590px;
+    padding: 80px 10%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+
+    background: radial-gradient(
+            circle at 85% 45%,
+            rgba(139, 92, 246, 0.13),
+            transparent 35%
+    );
+}
+
+.hero-content {
+    max-width: 590px;
+}
+
+.hero-content h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    margin-bottom: 24px;
+}
+
+.hero-content p {
+    max-width: 500px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.hero-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-circle {
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    background: radial-gradient(
+            circle,
+            rgba(139, 92, 246, 0.2),
+            rgba(21, 21, 34, 0.5)
+    );
+
+    box-shadow: 0 0 80px var(--primary-glow);
+}
+
+.hero-circle span,
+.about-symbol {
+    color: var(--primary);
+    font-size: 65px;
+    font-weight: 800;
+}
+
+.hero-circle p {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 10px;
+}
+
+.features {
+    padding: 70px 0 100px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    margin-top: 10px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+}
+
+.feature-icon {
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   6. ABOUT PAGE
+========================================= */
+
+.page-heading {
+    padding: 65px 0 40px;
+}
+
+.page-heading p {
+    margin-top: 12px;
+}
+
+.about-panel {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    align-items: center;
+    gap: 55px;
+
+    padding: 55px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.about-symbol {
+    width: 230px;
+    height: 230px;
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+}
+
+.about-content h2 {
+    margin-bottom: 18px;
+}
+
+.about-content p {
+    margin-bottom: 17px;
+    line-height: 1.9;
+}
+
+.about-content .btn {
+    margin-top: 10px;
+}
+
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin: 35px 0 80px;
+}
+
+.value-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.value-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   7. ANIME COLLECTION
+========================================= */
+
+.collection-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.collection-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 80px;
+}
+
+.collection-header {
+    padding: 25px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.collection-header h2 {
+    margin-bottom: 4px;
+}
+
+.collection-header p {
+    font-size: 13px;
+}
+
+.count-badge {
+    padding: 8px 14px;
+    color: var(--primary);
+    background: var(--primary-glow);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.anime-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.anime-table thead {
+    background: var(--surface-light);
+}
+
+.anime-table th {
+    padding: 17px 22px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.anime-table td {
+    padding: 20px 22px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.anime-table tbody tr {
+    transition: background 0.2s;
+}
+
+.anime-table tbody tr:hover {
+    background: rgba(167, 139, 250, 0.045);
+}
+
+.id-label {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.anime-name {
+    color: var(--text);
+    font-weight: 700;
+    min-width: 150px;
+}
+
+.description-cell {
+    max-width: 350px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.details-link {
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.details-link:hover {
+    color: white;
+}
+
+/* Collection images: ALWAYS small */
+
+.anime-thumbnail {
+    width: 65px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+}
+
+.anime-thumbnail-placeholder {
+    width: 65px;
+    height: 85px;
+    border-radius: 8px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    color: var(--primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+}
+
+.empty-state {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    color: var(--primary);
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.empty-state h2 {
+    margin-bottom: 10px;
+}
+
+.empty-state .btn {
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   8. ANIME DETAIL PAGE
+========================================= */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 35px 0 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: var(--primary);
+}
+
+.detail-panel {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+
+    padding: 45px;
+    margin-bottom: 80px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+/* Detail page image: fixed poster dimensions */
+
+.detail-art {
+    width: 100%;
+    max-width: 280px;
+    height: 380px;
+    min-height: unset;
+    margin: 0 auto;
+    padding: 0;
+
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-light);
+}
+
+.anime-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-art-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+            circle,
+            rgba(139, 92, 246, 0.22),
+            var(--surface-light)
+    );
+}
+
+.detail-art-placeholder span {
+    color: var(--primary);
+    font-size: 65px;
+    font-weight: 800;
+}
+
+.detail-art-placeholder p {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.detail-content {
+    padding: 15px 0;
+}
+
+.detail-content h1 {
+    margin-bottom: 15px;
+}
+
+.detail-id {
+    display: inline-block;
+    padding: 7px 12px;
+    background: var(--surface-light);
+    border-radius: 7px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.detail-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 30px 0;
+}
+
+.detail-content h3 {
+    margin-bottom: 12px;
+}
+
+.detail-description {
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.detail-actions {
+    margin-top: 35px;
+}
+
+
+/* =========================================
+   9. FORM PAGE
+========================================= */
+
+.form-section {
+    max-width: 680px;
+    margin: auto;
+    padding: 65px 0 100px;
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-heading p {
+    margin-top: 12px;
+}
+
+.form-panel {
+    padding: 38px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+
+    color: var(--text);
+    background: var(--surface-light);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    outline: none;
+    transition: 0.25s;
+}
+
+.form-input::placeholder {
+    color: #77758b;
+}
+
+.form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.form-hint {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.field-error {
+    display: block;
+    color: var(--danger);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   10. ERROR PAGE
+========================================= */
+
+.error-container {
+    min-height: 75vh;
+    padding: 60px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.error-code {
+    font-size: clamp(100px, 20vw, 180px);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--primary);
+    opacity: 0.2;
+    letter-spacing: -10px;
+}
+
+.error-container .eyebrow {
+    margin-top: 20px;
+}
+
+.error-container h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.error-container p {
+    max-width: 480px;
+    line-height: 1.8;
+}
+
+.error-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer {
+    padding: 25px;
+    text-align: center;
+    background: #12121e;
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    font-size: 12px;
+}
+
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .about-panel,
+    .detail-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .about-symbol {
+        width: 100%;
+        height: 180px;
+    }
+
+    .detail-art {
+        width: 100%;
+        max-width: 280px;
+        height: 380px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: auto;
+        min-height: 75px;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 60px 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .feature-grid,
+    .about-values {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .collection-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .about-panel,
+    .detail-panel,
+    .form-panel {
+        padding: 25px;
+    }
+
+    .detail-art {
+        max-width: 240px;
+        height: 330px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .error-container h1 {
+        font-size: 30px;
+    }
+}
+
+/* Upload input */
+
+input[type="file"].form-input {
+    padding: 12px;
+    cursor: pointer;
+    color: #c4b5fd;
+}
+
+input[type="file"]::file-selector-button {
+    background: #a78bfa;
+    color: #0d0d16;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    margin-right: 15px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #8b5cf6;
+}
